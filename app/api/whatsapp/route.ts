@@ -671,6 +671,7 @@ export async function POST(request: NextRequest) {
         }
 
         const { data, error } = await supabase.from('appointments').insert({
+          family_id: FAMILY_ID,
           user_id: SYSTEM_USER_ID,
           doctor: appointmentData.title,
           reason: appointmentData.description,
