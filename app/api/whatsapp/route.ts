@@ -682,8 +682,15 @@ export async function POST(request: NextRequest) {
           notes: `WhatsApp`
         }).select();
 
-        if (error) throw error;
-        return new NextResponse(`<?xml version=”1.0” encoding=”UTF-8”?><Response><Message>✓ Appt: ${escapeXml(appointmentData.title)}</Message></Response>`, { status: 200, headers: { 'Content-Type': 'application/xml' } });
+        if (error) {
+          console.error('[APPT-INSERT-ERROR]', error);
+          throw error;
+        }
+        const responseMsg = `✓ Appt: ${escapeXml(appointmentData.title)}`;
+        console.log('[APPT-SUCCESS]', { responseMsg, appointmentData });
+        const response = new NextResponse(`<?xml version=”1.0” encoding=”UTF-8”?><Response><Message>${responseMsg}</Message></Response>`, { status: 200, headers: { 'Content-Type': 'application/xml' } });
+        console.log('[APPT-RESPONSE-SENT]', { status: response.status });
+        return response;
       } catch (e: any) {
         console.error('[APT-ERR]', e);
         return new NextResponse('<?xml version=”1.0” encoding=”UTF-8”?><Response><Message>Appt error</Message></Response>', { status: 200, headers: { 'Content-Type': 'application/xml' } });
