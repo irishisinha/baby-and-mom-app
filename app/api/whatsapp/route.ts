@@ -652,8 +652,10 @@ export async function POST(request: NextRequest) {
     }
 
     if (appointmentData && appointmentData.isAppointment) {
+      console.log('[APPT-DATA]', { appointmentData, FAMILY_ID });
       try {
         const apptDate = appointmentData.appointment_date.split('T')[0];
+        console.log('[APPT-INSERT]', { apptDate, appointmentData });
 
         // Deduplication: check for same appt with same person/title on same date/time
         const { data: existingAppts } = await supabase
